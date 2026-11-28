@@ -1,0 +1,14 @@
+image: mcr.microsoft.com/playwright/python:v1.49.0-jammy
+
+stages: [test]
+
+test:
+  stage: test
+  script:
+    - pip install -r requirements.txt
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    paths: [artifacts/, report.xml]
+    reports:
+      junit: report.xml
